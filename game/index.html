@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Harbor — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div id="title-block">
+      <h1>Twin Harbor</h1>
+      <p id="level-name">Level 1 · Harbor at Dusk</p>
+    </div>
+    <div id="counter-block" aria-live="polite">
+      <span id="remaining-count">7</span>
+      <span id="remaining-label">differences left</span>
+    </div>
+    <div id="stats-block">
+      <div class="stat"><span class="stat-label">Time</span><span id="time-value">3:00</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="score-value">0</span></div>
+      <div class="stat"><span class="stat-label">Hints</span><span id="hints-value">3</span></div>
+    </div>
+    <nav id="controls">
+      <button id="hint-button" type="button">Hint (H)</button>
+      <button id="pause-button" type="button">Pause (P)</button>
+      <button id="sound-button" type="button">Sound: on</button>
+      <button id="restart-button" type="button">Restart</button>
+    </nav>
+  </header>
+  <div id="timer-track"><div id="timer-bar"></div></div>
+  <section id="panels">
+    <figure class="panel">
+      <canvas id="panel-a" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel">
+      <canvas id="panel-b" width="560" height="420"></canvas>
+      <figcaption>The twin</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Level complete</h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-button" type="button">Next level</button>
+      </div>
+    </div>
+  </section>
+  <footer id="footer">
+    <p id="message">Click a difference in either picture. Wrong clicks cost 5 seconds.</p>
+    <div id="level-select">
+      <button type="button" data-level="0">1 · Harbor</button>
+      <button type="button" data-level="1">2 · Cabin</button>
+      <button type="button" data-level="2">3 · Market</button>
+    </div>
+    <p id="keys">Keyboard: arrow keys move the ring, Enter marks, H hint, P pause.</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
